@@ -3,7 +3,7 @@
 > البرنامج المجمّع هو مجموعة من الجداول التي تشير إلى بعضها البعض. القارئ الذي كتبته يعطي الناتج يمكنك التحقق من البايت بـ البايت.
 
 **Type:** Build
-**Languages:** Python (stdlib), C (fixture only)
+**Languages:** Python (stdlib), TypeScript, C (fixture only)
 **Prerequisites:** Phase 0 · 01 (Dev Environment) with clang installed, Python 3.10 or later, hexadecimal arithmetic
 **Time:** ~120 minutes
 
@@ -275,6 +275,7 @@ Load commands:
 ```bash
 cd phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 الظهور يقرأ`ledger-x86_64-O1.o`ويقوم بطبع العنوان، والأقسام، والرموز، والتحويلات، وخريطة تعويض الملف. ثم يقوم بطبع السلاسل الأربعة`ledger-arm64-O1.o`ويقوم بطبع جدول المقارنة. ينتهي به عنوان البرنامج من`tiny-x86_64`- الخطوط المتوقعة:
@@ -380,6 +381,30 @@ macho.function_bytes("_percent_change")[:4].hex()
 
 النجاح يعني أن قائمة الاستيراد وخريطة القطاع، وكل مجموعة من الوظائف تتفق مع إصدار الأداة المسجلة، دون تشغيل الأداة خلال الاختبارات.
 
+## المختبر المعدل
+
+خمس أسئلة حول أجهزة هذا الدروس. ابحث عن كل إجابة مع الرمز الذي بنيته، ثم اكتبها في`code/lab_answers.json`. اكتب الأرقام بأرقام أو بأسلسلسلة شماسية مثل`"0x40"`، والقوائم كقوائم JSON.
+
+1. `t1`: e_shoff من دفتر التسجيل-x86_64-O1.o، كرقم.
+2. `t2`: st_size of percent_change في دفتر التسجيل-x86_64-O1.o.
+3. `t3`: تعديل ملف .text في دفتر الدراسة-x86_64-O1.o، كهيكس.
+4. `t4`: أسماء نوع الترحيل في دفتر التسجيل-x86_64-O0.o، مرتبة، كقائمة.
+5. `t5`: قيم الـ 5 int عند .rodata+0x14 في دفتر التسجيل-x86_64-O1.o، كقائمة.
+
+تحقق من إجاباتك:
+
+```bash
+cd phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch
+python3 code/lab.py
+npx tsx code/lab.ts
+```
+
+يقوم المحقق بحساب كل قيمة متوقعة من `code/main.py`على الأجهزة المشتركة.`PASS`،`FAIL`أو`TODO`لكل مهمة و نسبة، و يخرج من 0 فقط عندما يمر الخمسة`python3 code/lab.py my-answers.json`يبحث عن ملف آخر`code/tests/test_lab.py`يثبت أن المحقق يقبل الإجابات الصحيحة ويرفض الإجابات الخاطئة.
+
+### أشاهدها تسير
+
+- نعم[Inside a Decompiler](https://aiengineeringfromscratch.com/inside-a-decompiler)الآلة تشغيل هذا الدروس كأول محطتين. القرص القرصية من الملف الكائن الذي يحمل `percent_change`، وفتح الخزانة`.text`ويقرأ الرمز. قم بتبديل الرموز لمعرفة الحقائق التي تحملها جدول الرموز.
+
 ## درساً أساسياً
 
 هذا الدرس يُنتج`outputs/skill-program-anatomy-elf-from-scratch.md`. استخدمها مع كلود، كورسور، كودكس، OpenClaw، هرمز، أو أي وكيل يقرأ SKILL.md. تحويل المهارة إلى كائن مرتب أو قابل للتنفيذ الذي قام المستخدم ببناءه في تقرير التخطيط. يعطي التقرير مجموعة الملفات لكل هيكل، رمز، وإعادة التنظيم، مع التحقق من أداة المخرجة المسجلة.
@@ -391,6 +416,7 @@ macho.function_bytes("_percent_change")[:4].hex()
 ```bash
 cd phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch
 python3 code/main.py
+npx tsx code/main.ts
 python3 -m unittest discover -s code/tests -v
 ```
 

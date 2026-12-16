@@ -3,7 +3,7 @@
 > قائمة التفكيك هي مطالبة حول أي البايتات هي تعليمات، وهذا الدروس يبني المفكّر والجراف الذي يُحقق من الدعوى.
 
 **Type:** Build
-**Languages:** Python, C, x86-64 assembly
+**Languages:** Python, TypeScript, C, x86-64 assembly
 **Prerequisites:** Phase 13 · 32 (ELF from scratch)
 **Time:** ~150 minutes
 
@@ -347,6 +347,7 @@ rea 6.5.0 مع مزود Ghidra 12.1.4 يعيد نص إدراج وظيفة من `
 ```bash
 cd phases/13-tools-and-protocols/33-disassembly-and-control-flow
 python3 code/main.py
+npx tsx code/main.ts
 ```
 
 إن الخروج هو تقرير JSON واحد. لكل كائن ثابت يعطي اتفاقية الوهم. لكل وظيفة يعطي تعليمات، كتلة، وحافة العد تحت الأساليب الثلاثة. كما يدرج أيضا كتلة غير قابلة للوصول، قفزات غير مباشرة غير حل، حواف خلفية، السيطرة الفورية، وأي جداول. ينتهي مع مقارنة الفخ.
@@ -471,6 +472,30 @@ analysis.cfg.back_edges()
 
 النجاح يعني`python3 code/main.py cfg`اسم كل مكالمة ممكنة مع نقل يثبت ذلك، ومقارنة الوساطة لا تزال تنتقل على كل كائن.
 
+## المختبر المعدل
+
+خمس أسئلة حول أجهزة هذا الدروس. ابحث عن كل إجابة مع الرمز الذي بنيته، ثم اكتبها في`code/lab_answers.json`. اكتب الأرقام بأرقام أو بأسلسلسلة شماسية مثل`"0x40"`، والقوائم كقوائم JSON.
+
+1. `t1`: تعليمات لتشريح التراجعية في الدرجة -O1.
+2. `t2`: الكتل الأساسية في -O1
+3. `t3`: عنوان عنوان الحلقة في -O1 ككل، كـ hex.
+4. `t4`: في صفعة-مصيدة، العنوان الذي تبدأ فيه تعليمات صفعة خطية تغطي 0x14، على شكل ستة أبعاد.
+5. `t5`: الإدخالات في جدول القفز من الدرجة عند -O0.
+
+تحقق من إجاباتك:
+
+```bash
+cd phases/13-tools-and-protocols/33-disassembly-and-control-flow
+python3 code/lab.py
+npx tsx code/lab.ts
+```
+
+يقوم المحقق بحساب كل قيمة متوقعة من `code/main.py`على الأجهزة المشتركة.`PASS`،`FAIL`أو`TODO`لكل مهمة و نسبة، و يخرج من 0 فقط عندما يمر الخمسة`python3 code/lab.py my-answers.json`يبحث عن ملف آخر`code/tests/test_lab.py`يثبت أن المحقق يقبل الإجابات الصحيحة ويرفض الإجابات الخاطئة.
+
+### أشاهدها تسير
+
+- نعم[Inside a Decompiler](https://aiengineeringfromscratch.com/inside-a-decompiler?program=trap&sweep=linear)الآلة تشغيل هذا الدروس كشفرة السرير والجرافة.`sweep-trap.o`مع التصفية الخطية: يظهر السرير أربعة البايتات البيانية التي يتم تشفيرها كرمز، وترتيب محور يُعَلِّم الهدف القفز في `0x14`داخل`addq`في`0x13`. قم بتحويل المُعزل إلى التسلل الترددي لرؤية القفز يخطو البيانات
+
 ## درساً أساسياً
 
 هذا الدروس يتضمن`outputs/skill-disassembly-and-control-flow.md`. استخدمها لتحويل اسم كائن وسم عمل إلى قائمة معينة ، والجبرات ، والحواف المطبوعة ، والهيمنات ، وكل نقل غير حل. يتطلب مقارنة النبي ، وطريقتي التفكيك ، وحساب البايت ، ودليل نقل لكل جدول تم استعادته ، وإصدار ما ظل مجهولا.
@@ -482,6 +507,7 @@ analysis.cfg.back_edges()
 ```bash
 cd phases/13-tools-and-protocols/33-disassembly-and-control-flow
 python3 code/main.py
+npx tsx code/main.ts
 python3 code/tests/test_main.py
 ```
 
